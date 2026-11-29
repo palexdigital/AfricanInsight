@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORGAN RENOUD — Podcast & Media</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #141414;
+      --bg-secondary: #1b1b1b;
+      --bg-card: #1e1e1e;
+      --bg-footer: #0b0b0b;
+      --accent-red: #e31c25;
+      --accent-red-hover: #c5151d;
+      --accent-red-dark: #9c0d14;
+      --text-white: #ffffff;
+      --text-light: #e5e5e5;
+      --text-muted: #9a9a9a;
+      --text-dim: #6e6e6e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(255, 255, 255, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 50px;
+      --container-max: 1140px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR & MAIN HEADER
+       ========================================================================== */
+    .top-bar {
+      background-color: #111111;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 0;
+      font-size: 12px;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-follow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-muted);
+    }
+
+    .top-follow span {
+      font-size: 11px;
+      letter-spacing: 0.4px;
+    }
+
+    .top-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-socials a {
+      color: var(--text-white);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .top-socials a:hover {
+      color: var(--accent-red);
+      opacity: 1;
+    }
+
+    .btn-red-pill {
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 11px;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(227, 28, 37, 0.3);
+    }
+
+    .btn-red-pill:hover {
+      background-color: var(--accent-red-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(227, 28, 37, 0.45);
+    }
+
+    .main-header {
+      background-color: var(--bg-primary);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Brand Logo Lockup matching screenshot */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-wordmark .name-top {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      color: var(--accent-red);
+      text-transform: uppercase;
+    }
+
+    .brand-wordmark .name-bottom {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 8.5px;
+      letter-spacing: 6.2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .brand-logo.footer-variant .name-top {
+      color: var(--text-white);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-red);
+    }
+
+    /* Dropdown */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 195px;
+      background-color: #1c1c1c;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      padding: 8px 0;
+      margin-top: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: var(--transition);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      z-index: 100;
+    }
+
+    .nav-item:hover .dropdown-menu,
+    .nav-item.open .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 9px 18px;
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a.active {
+      background-color: rgba(227, 28, 37, 0.14);
+      color: var(--accent-red);
+    }
+
+    .mobile-toggle {
+      display: none;
+      color: var(--text-white);
+      font-size: 22px;
+      padding: 6px;
+    }
+
+    /* ==========================================================================
+       3. PAGE BANNER (HERO BOX)
+       ========================================================================== */
+    .page-banner-wrap {
+      padding: 14px 0 40px;
+    }
+
+    .page-banner {
+      position: relative;
+      background: linear-gradient(115deg, #c70f18 0%, #e31c25 48%, #a60a12 100%);
+      border-radius: var(--radius-lg);
+      min-height: 290px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 48px 56px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .page-banner-bg-text {
+      position: absolute;
+      right: 36px;
+      bottom: 8px;
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 125px;
+      line-height: 0.9;
+      color: rgba(0, 0, 0, 0.16);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .page-banner-content {
+      position: relative;
+      z-index: 3;
+      max-width: 520px;
+    }
+
+    .page-banner-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .page-banner-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 400;
+      max-width: 400px;
+    }
+
+    .page-banner-visual {
+      position: absolute;
+      right: 7%;
+      bottom: 0;
+      height: 94%;
+      width: 390px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .page-banner-visual img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: grayscale(100%) contrast(1.15);
+      mix-blend-mode: luminosity;
+    }
+
+    /* ==========================================================================
+       4. SHARED SECTION HEADERS & ELEMENTS
+       ========================================================================== */
+    .eyebrow-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-line::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--text-muted);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.25;
+      color: var(--text-white);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. ABOUT SPLIT SECTION (MORGAN RENOUD)
+       ========================================================================== */
+    .about-split-section {
+      padding: 55px 0 45px;
+    }
+
+    .about-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text-col .section-desc {
+      margin-bottom: 24px;
+      max-width: 440px;
+    }
+
+    .about-socials {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .about-socials a {
+      color: var(--text-white);
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .about-socials a:hover {
+      color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .about-image-card {
+      position: relative;
+      background: linear-gradient(140deg, #e31c25 0%, #b51018 100%);
+      border-radius: 26px 26px 26px 64px;
+      overflow: hidden;
+      height: 360px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .about-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(100%) contrast(1.15);
+      mix-blend-mode: luminosity;
+    }
+
+    /* ==========================================================================
+       6. STATS COUNTER BAR
+       ========================================================================== */
+    .stats-section {
+      padding: 25px 0 65px;
+    }
+
+    .stats-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: #191919;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 30px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-item {
+      padding: 6px 12px;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background-color: var(--border-subtle);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--text-white);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       7. LATEST EPISODES GRID
+       ========================================================================== */
+    .episodes-section {
+      padding: 35px 0 80px;
+    }
+
+    .episodes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .episodes-header .eyebrow-line {
+      margin-bottom: 0;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .episode-card {
+      position: relative;
+      height: 315px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #202020;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .episode-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(227, 28, 37, 0.5);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .episode-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) brightness(0.65);
+      transition: transform 0.5s ease, filter 0.4s ease;
+      z-index: 1;
+    }
+
+    .episode-card:hover .episode-card-bg {
+      transform: scale(1.06);
+      filter: grayscale(70%) brightness(0.75);
+    }
+
+    .episode-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 15, 15, 0.25) 0%, rgba(15, 15, 15, 0.55) 50%, rgba(10, 10, 10, 0.94) 100%);
+      z-index: 2;
+    }
+
+    .episode-top-meta {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .episode-date-badge {
+      background-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      color: var(--text-light);
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .episode-bottom-meta {
+      position: relative;
+      z-index: 3;
+    }
+
+    .episode-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .episode-author i {
+      color: var(--accent-red);
+      font-size: 11px;
+    }
+
+    .episode-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .episode-play-circle {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      margin-top: 2px;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(227, 28, 37, 0.45);
+    }
+
+    .episode-card:hover .episode-play-circle {
+      transform: scale(1.12);
+      background-color: #ff2630;
+    }
+
+    .episode-title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-white);
+    }
+
+    /* ==========================================================================
+       8. FULL-WIDTH RED PLATFORMS BANNER
+       ========================================================================== */
+    .platforms-banner {
+      position: relative;
+      background: linear-gradient(110deg, #b80c14 0%, #e31c25 50%, #990810 100%);
+      padding: 68px 0;
+      overflow: hidden;
+    }
+
+    .platforms-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 50%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.45) 100%);
+      pointer-events: none;
+    }
+
+    .platforms-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .platforms-content h2 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.25;
+      color: var(--text-white);
+      margin-bottom: 14px;
+      max-width: 440px;
+    }
+
+    .platforms-content p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 450px;
+      margin-bottom: 28px;
+    }
+
+    .platform-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-white);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: var(--transition);
+    }
+
+    .platform-badge:hover {
+      background: rgba(0, 0, 0, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .platform-badge .icon-apple {
+      background: #9b4dff;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .platform-badge .icon-spotify {
+      color: #1ed760;
+      font-size: 22px;
+    }
+
+    .platform-badge .icon-soundcloud {
+      color: #ff5500;
+      font-size: 20px;
+    }
+
+    .platforms-mic-visual {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 240px;
+      position: relative;
+    }
+
+    .platforms-mic-visual img {
+      height: 290px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(1.25);
+      mix-blend-mode: multiply;
+      margin-bottom: -68px;
+    }
+
+    /* ==========================================================================
+       9. OUR HOST SECTION
+       ========================================================================== */
+    .hosts-section {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hosts-header {
+      margin-bottom: 42px;
+    }
+
+    .hosts-header .section-title {
+      margin-bottom: 6px;
+    }
+
+    .hosts-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .hosts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .host-card {
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .host-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .host-img-box {
+      background: linear-gradient(145deg, #e31c25 0%, #9c0d14 100%);
+      border-radius: var(--radius-md);
+      height: 235px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      position: relative;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .host-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: grayscale(100%) contrast(1.15);
+      mix-blend-mode: luminosity;
+      transition: transform 0.4s ease;
+    }
+
+    .host-card:hover .host-img-box img {
+      transform: scale(1.05);
+    }
+
+    .host-name {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-light);
+      transition: color 0.25s;
+    }
+
+    .host-card:hover .host-name {
+      color: var(--accent-red);
+    }
+
+    .host-role {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       10. NEWSLETTER SIGNUP CARD
+       ========================================================================== */
+    .newsletter-section {
+      padding: 35px 0 85px;
+    }
+
+    .newsletter-card {
+      position: relative;
+      background-color: #1f1f1f;
+      border-radius: var(--radius-lg);
+      padding: 52px 56px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .newsletter-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #1b1b1b 42%, rgba(27, 27, 27, 0.4) 100%);
+      z-index: 2;
+    }
+
+    .newsletter-bg-img {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 58%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1) brightness(0.75);
+      z-index: 1;
+    }
+
+    .newsletter-content {
+      position: relative;
+      z-index: 3;
+      max-width: 440px;
+    }
+
+    .newsletter-content h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text-white);
+      margin-bottom: 8px;
+    }
+
+    .newsletter-content p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background-color: #131313;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-pill);
+      padding: 11px 20px;
+      color: var(--text-white);
+      font-size: 12.5px;
+      transition: border-color 0.25s;
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--accent-red);
+    }
+
+    .newsletter-btn {
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 11px 28px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .newsletter-btn:hover {
+      background-color: var(--accent-red-hover);
+    }
+
+    .form-feedback {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 18px;
+    }
+
+    .form-feedback.success {
+      color: #2ecc71;
+    }
+
+    .form-feedback.error {
+      color: #ff5c63;
+    }
+
+    /* ==========================================================================
+       11. FOOTER & MANDATORY CREDIT
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 68px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.9fr 1.1fr;
+      gap: 40px;
+      padding-bottom: 54px;
+    }
+
+    .footer-brand-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 18px;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-white);
+      margin-bottom: 18px;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-red);
+    }
+
+    .footer-follow-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .footer-social-circles {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-social-circles a {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: var(--transition);
+    }
+
+    .footer-social-circles a:hover {
+      background-color: var(--text-white);
+      color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 22px 0 26px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .developer-credit {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      transition: color 0.25s ease;
+    }
+
+    .developer-credit:hover {
+      color: var(--accent-red);
+    }
+
+    /* ==========================================================================
+       12. MULTI-PAGE VIEW SYSTEM & SECONDARY PAGE COMPONENTS
+       ========================================================================== */
+    .page-view {
+      display: none;
+      animation: fadeInView 0.32s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Filter & Search Bar for Podcast & Blog Pages */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background-color: #191919;
+      border: 1px solid var(--border-subtle);
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      margin-bottom: 32px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background-color: #222222;
+      transition: var(--transition);
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      background-color: var(--accent-red);
+      color: var(--text-white);
+    }
+
+    .search-box-inline {
+      position: relative;
+      min-width: 250px;
+    }
+
+    .search-box-inline input {
+      width: 100%;
+      background-color: #121212;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 8px 36px 8px 16px;
+      color: var(--text-white);
+      font-size: 12.5px;
+    }
+
+    .search-box-inline i {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Blog Cards */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .blog-card {
+      background-color: #1a1a1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(227, 28, 37, 0.45);
+    }
+
+    .blog-card-img {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(85%);
+      transition: transform 0.4s ease;
+    }
+
+    .blog-card:hover .blog-card-img img {
+      transform: scale(1.05);
+      filter: grayscale(40%);
+    }
+
+    .blog-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+    }
+
+    .blog-card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .blog-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .blog-card-body h3 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      color: var(--text-white);
+    }
+
+    .blog-card-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .read-more-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Live Stream Video Showcase */
+    .live-stream-card {
+      background-color: #191919;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 60px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      background-color: #000;
+      aspect-ratio: 16 / 9;
+      max-height: 520px;
+      width: 100%;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .live-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #fff;
+      border-radius: 50%;
+      animation: pulseDot 1.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .live-info-bar {
+      padding: 24px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Contact & Join Forms */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 44px;
+      margin-bottom: 70px;
+    }
+
+    .contact-info-panel {
+      background-color: #191919;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .contact-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(227, 28, 37, 0.15);
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-panel {
+      background-color: #191919;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      color: var(--text-white);
+      font-size: 13px;
+      transition: border-color 0.25s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-red);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background-color: #191919;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--text-white);
+    }
+
+    .faq-question i {
+      color: var(--accent-red);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 24px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 240px;
+      padding: 0 24px 20px;
+    }
+
+    /* ==========================================================================
+       13. FLOATING PODCAST AUDIO/VIDEO PLAYER BAR & MODAL
+       ========================================================================== */
+    .sticky-player {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #111111;
+      border-top: 2px solid var(--accent-red);
+      padding: 12px 24px;
+      z-index: 1200;
+      transform: translateY(110%);
+      transition: transform 0.35s ease;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .sticky-player.active {
+      transform: translateY(0);
+    }
+
+    .player-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .player-track-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 220px;
+    }
+
+    .player-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .player-title {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-white);
+    }
+
+    .player-host {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .player-btn-main {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      height: 5px;
+      background-color: #2b2b2b;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-red);
+      transition: width 0.2s linear;
+    }
+
+    .player-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
+      z-index: 1500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #1b1b1b;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      max-width: 640px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .modal-close:hover {
+      background-color: var(--accent-red);
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .about-split-grid,
+      .platforms-inner,
+      .newsletter-card,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .episodes-grid,
+      .hosts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .page-banner {
+        padding: 38px 32px;
+      }
+
+      .page-banner-visual {
+        width: 270px;
+        right: 2%;
+      }
+
+      .page-banner-bg-text {
+        font-size: 86px;
+      }
+
+      .platforms-mic-visual {
+        display: none;
+      }
+
+      .newsletter-card::before {
+        background: rgba(27, 27, 27, 0.88);
+      }
+
+      .newsletter-bg-img {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 108px;
+        left: 0;
+        right: 0;
+        background-color: #161616;
+        border-bottom: 1px solid var(--border-card);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 16px;
+        display: none;
+        z-index: 999;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: #1e1e1e;
+        width: 100%;
+        margin-top: 8px;
+        display: none;
+      }
+
+      .nav-item.open .dropdown-menu {
+        display: block;
+      }
+
+      .page-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 36px 24px 0;
+        min-height: auto;
+      }
+
+      .page-banner-content {
+        margin-bottom: 24px;
+      }
+
+      .page-banner-visual {
+        position: relative;
+        right: auto;
+        width: 240px;
+        height: 210px;
+        margin: 0 auto;
+      }
+
+      .page-banner-bg-text {
+        font-size: 62px;
+        right: 50%;
+        transform: translateX(50%);
+      }
+
+      .stats-box {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .stat-item:nth-child(2)::after {
+        display: none;
+      }
+
+      .episodes-grid,
+      .hosts-grid,
+      .blog-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-card {
+        padding: 34px 24px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .player-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP SOCIAL BAR
+       ======================================================================== -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-follow">
+        <span>Follow us:</span>
+        <div class="top-socials">
+          <a href="#social-facebook" data-external-notice="Facebook (@MorganRenoud)" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#social-twitter" data-external-notice="Twitter / X (@MorganRenoud)" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#social-youtube" data-external-notice="YouTube (Morgan Renoud Official)" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#social-soundcloud" data-external-notice="SoundCloud (Morgan Renoud Podcast)" aria-label="SoundCloud"><i class="fa-brands fa-soundcloud"></i></a>
+          <a href="#social-spotify" data-external-notice="Spotify (Morgan Renoud Show)" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+        </div>
+      </div>
+      <a href="#join" class="btn-red-pill" data-route="join">Join The Podcast</a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN NAVIGATION HEADER
+       ======================================================================== -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="#about" class="brand-logo" data-route="about" aria-label="Morgan Renoud Home">
+        <img src="logo.png" alt="Morgan Renoud Logo" onerror="this.style.display='none'">
+        <div class="brand-wordmark">
+          <span class="name-top">MORGAN</span>
+          <span class="name-bottom">RENOUD</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="mainNavMenu">
+          <li class="nav-item">
+            <a href="#home" class="nav-link" data-route="home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link active" data-route="about">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="#podcast" class="nav-link" data-route="podcast">Podcast</a>
+          </li>
+          <li class="nav-item" id="pagesDropdownItem">
+            <a href="#pages" class="nav-link" id="pagesDropdownToggle" aria-haspopup="true" aria-expanded="false">
+              Page <i class="fa-solid fa-caret-down" style="font-size: 11px;"></i>
+            </a>
+            <div class="dropdown-menu" role="menu">
+              <a href="#hosts" data-route="hosts" role="menuitem">Our Hosts</a>
+              <a href="#live" data-route="live" role="menuitem">Live Stream</a>
+              <a href="#faq" data-route="faq" role="menuitem">FAQ &amp; Support</a>
+              <a href="#join" data-route="join" role="menuitem">Join The Podcast</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#blog" class="nav-link" data-route="blog">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link" data-route="contact">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER (SPA VIEWS)
+       ======================================================================== -->
+  <main id="appMain">
+
+    <!-- ======================================================================
+         VIEW 1: ABOUT PAGE (DEFAULT VIEW MATCHING REFERENCE SCREENSHOT)
+         ====================================================================== -->
+    <section id="view-about" class="page-view active" aria-label="About Page">
+      <!-- Red Page Banner -->
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">ABOUT</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">ABOUT PAGE</h1>
+              <p class="page-banner-subtitle">Podcast talk about everything</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images01.jpg" alt="Creative retro television head portrait">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Us Split Section -->
+      <div class="about-split-section">
+        <div class="container">
+          <div class="about-split-grid">
+            <div class="about-text-col">
+              <span class="eyebrow-line">About Us</span>
+              <h2 class="section-title">Morgan Renoud</h2>
+              <p class="section-desc">
+                Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.
+              </p>
+              <div class="about-socials">
+                <a href="#social-facebook" data-external-notice="Facebook (@MorganRenoud)" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#social-twitter" data-external-notice="Twitter (@MorganRenoud)" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#social-youtube" data-external-notice="YouTube (Morgan Renoud)" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#social-spotify" data-external-notice="Spotify (Morgan Renoud)" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+              </div>
+            </div>
+            <div class="about-image-col">
+              <div class="about-image-card">
+                <img src="images02.jpg" alt="Morgan Renoud hosting podcast in studio">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Counter Bar -->
+      <div class="stats-section">
+        <div class="container">
+          <div class="stats-box">
+            <div class="stat-item">
+              <div class="stat-number">250+</div>
+              <div class="stat-label">VIDEO</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">12+</div>
+              <div class="stat-label">HOST</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">65+</div>
+              <div class="stat-label">EPISODES</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">21M</div>
+              <div class="stat-label">SUBSCRIBERS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latest Episodes Section -->
+      <div class="episodes-section">
+        <div class="container">
+          <div class="episodes-header">
+            <span class="eyebrow-line">Latest Episodes</span>
+            <a href="#podcast" class="btn-red-pill" data-route="podcast">
+              View All <i class="fa-solid fa-circle-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="episodes-grid">
+            <!-- Episode 1 -->
+            <article class="episode-card" data-play-episode="0">
+              <img src="images03.jpg" alt="Starting A Business Instead Of Going To College" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta">
+                <span class="episode-date-badge">20 August 2022</span>
+              </div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author">
+                  <i class="fa-solid fa-microphone"></i>
+                  <span>By Lily Renoud</span>
+                </div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle" aria-label="Play Episode 1"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">Starting A Business Instead Of Going To College</h3>
+                </div>
+              </div>
+            </article>
+
+            <!-- Episode 2 -->
+            <article class="episode-card" data-play-episode="1">
+              <img src="images04.jpg" alt="Get Motivated By Working On Your Passion" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta">
+                <span class="episode-date-badge">20 August 2022</span>
+              </div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author">
+                  <i class="fa-solid fa-microphone"></i>
+                  <span>By Jannet Van Allen</span>
+                </div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle" aria-label="Play Episode 2"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">Get Motivated By Working On Your Passion</h3>
+                </div>
+              </div>
+            </article>
+
+            <!-- Episode 3 -->
+            <article class="episode-card" data-play-episode="2">
+              <img src="images05.jpg" alt="How To Find Out What You Actually Want In Life" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta">
+                <span class="episode-date-badge">20 August 2022</span>
+              </div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author">
+                  <i class="fa-solid fa-microphone"></i>
+                  <span>By Morgan Renoud</span>
+                </div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle" aria-label="Play Episode 3"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">How To Find Out What You Actually Want In Life</h3>
+                </div>
+              </div>
+            </article>
+
+            <!-- Episode 4 -->
+            <article class="episode-card" data-play-episode="3">
+              <img src="images06.jpg" alt="I Struggle With Confidently Pricing My Services" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta">
+                <span class="episode-date-badge">20 August 2022</span>
+              </div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author">
+                  <i class="fa-solid fa-microphone"></i>
+                  <span>By Thomas Lrich</span>
+                </div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle" aria-label="Play Episode 4"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">I Struggle With Confidently Pricing My Services</h3>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Red Listening Platforms Banner -->
+      <div class="platforms-banner">
+        <div class="container">
+          <div class="platforms-inner">
+            <div class="platforms-content">
+              <h2>Most Popular Podcast Listening Platforms</h2>
+              <p>
+                Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.
+              </p>
+              <div class="platform-badges">
+                <a href="#platform-apple" class="platform-badge" data-external-notice="Apple Podcasts — Morgan Renoud">
+                  <span class="icon-apple"><i class="fa-solid fa-podcast"></i></span>
+                  <span>Apple Podcasts</span>
+                </a>
+                <a href="#platform-spotify" class="platform-badge" data-external-notice="Spotify — Morgan Renoud">
+                  <span class="icon-spotify"><i class="fa-brands fa-spotify"></i></span>
+                  <span>Spotify</span>
+                </a>
+                <a href="#platform-soundcloud" class="platform-badge" data-external-notice="SoundCloud — Morgan Renoud">
+                  <span class="icon-soundcloud"><i class="fa-brands fa-soundcloud"></i></span>
+                  <span>SOUNDCLOUD</span>
+                </a>
+              </div>
+            </div>
+            <div class="platforms-mic-visual">
+              <img src="images07.jpg" alt="Studio Condenser Microphone with Pop Filter">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Our Host Section -->
+      <div class="hosts-section">
+        <div class="container">
+          <div class="hosts-header">
+            <h2 class="section-title">Our Host</h2>
+            <p class="hosts-subtitle">- Choose Host For Listening Podcast -</p>
+          </div>
+
+          <div class="hosts-grid">
+            <div class="host-card" data-host-modal="0">
+              <div class="host-img-box">
+                <img src="images08.jpg" alt="Morgan Renoud">
+              </div>
+              <h3 class="host-name">Morgan Renoud</h3>
+            </div>
+
+            <div class="host-card" data-host-modal="1">
+              <div class="host-img-box">
+                <img src="images09.jpg" alt="Jannet Van Allen">
+              </div>
+              <h3 class="host-name">Jannet Van Allen</h3>
+            </div>
+
+            <div class="host-card" data-host-modal="2">
+              <div class="host-img-box">
+                <img src="images10.jpg" alt="Lily Renoud">
+              </div>
+              <h3 class="host-name">Lily Renoud</h3>
+            </div>
+
+            <div class="host-card" data-host-modal="3">
+              <div class="host-img-box">
+                <img src="images11.jpg" alt="Thomas Lrich">
+              </div>
+              <h3 class="host-name">Thomas Lrich</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Signup Card -->
+      <div class="newsletter-section">
+        <div class="container">
+          <div class="newsletter-card">
+            <img src="images12.jpg" alt="Studio Microphone" class="newsletter-bg-img">
+            <div class="newsletter-content">
+              <h3>Sign up for our newsletter!</h3>
+              <p>Get notified about updates and be the first to get early access to new episodes.</p>
+              <form class="newsletter-form" id="aboutNewsletterForm" novalidate>
+                <input type="email" class="newsletter-input" placeholder="Email" aria-label="Email address" required>
+                <button type="submit" class="newsletter-btn">Send</button>
+              </form>
+              <div class="form-feedback" id="aboutNewsletterMsg" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: HOME PAGE
+         ====================================================================== -->
+    <section id="view-home" class="page-view" aria-label="Home Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner" style="min-height: 360px;">
+            <div class="page-banner-bg-text">PODCAST</div>
+            <div class="page-banner-content">
+              <span style="display:inline-block; background:rgba(0,0,0,0.28); padding:4px 12px; border-radius:50px; font-size:11px; font-weight:600; margin-bottom:14px;">NEW EPISODES EVERY WEEK</span>
+              <h1 class="page-banner-title">CONVERSATIONS THAT INSPIRE ACTION</h1>
+              <p class="page-banner-subtitle" style="margin-bottom:24px;">Tune in with Morgan Renoud and guest creators exploring business, mindset, and modern culture.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                <button class="btn-red-pill" style="background:#141414; box-shadow:none;" data-play-episode="0">
+                  <i class="fa-solid fa-play"></i> Listen Latest Episode
+                </button>
+                <a href="#podcast" class="btn-red-pill" style="background:rgba(255,255,255,0.18); box-shadow:none;" data-route="podcast">
+                  Browse All Episodes
+                </a>
+              </div>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images02.jpg" alt="Morgan Renoud Live Studio">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Video Teaser -->
+      <div class="container" style="padding: 20px 24px 60px;">
+        <div class="episodes-header">
+          <span class="eyebrow-line">Featured Studio Session</span>
+          <a href="#live" class="btn-red-pill" data-route="live">Watch Live Stream</a>
+        </div>
+        <div class="live-stream-card">
+          <div class="video-wrapper">
+            <span class="live-badge"><span class="live-dot"></span> FEATURED VIDEO</span>
+            <video controls poster="images02.jpg" preload="metadata">
+              <source src="video.01.mp4" type="video/mp4">
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
+          <div class="live-info-bar">
+            <div>
+              <h3 style="font-family:var(--font-heading); font-size:18px; margin-bottom:4px;">Ep. 65 — Building Creative Independence in a Digital World</h3>
+              <p style="font-size:12.5px; color:var(--text-muted);">Hosted by Morgan Renoud &amp; Lily Renoud • Recorded at Studio A</p>
+            </div>
+            <button class="btn-red-pill" data-play-episode="2"><i class="fa-solid fa-headphones"></i> Audio Only Mode</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reuse Stats & Latest Episodes -->
+      <div class="stats-section">
+        <div class="container">
+          <div class="stats-box">
+            <div class="stat-item"><div class="stat-number">250+</div><div class="stat-label">VIDEO</div></div>
+            <div class="stat-item"><div class="stat-number">12+</div><div class="stat-label">HOST</div></div>
+            <div class="stat-item"><div class="stat-number">65+</div><div class="stat-label">EPISODES</div></div>
+            <div class="stat-item"><div class="stat-number">21M</div><div class="stat-label">SUBSCRIBERS</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="episodes-section">
+        <div class="container">
+          <div class="episodes-header">
+            <span class="eyebrow-line">Trending Episodes</span>
+            <a href="#podcast" class="btn-red-pill" data-route="podcast">All Episodes <i class="fa-solid fa-circle-arrow-right"></i></a>
+          </div>
+          <div class="episodes-grid">
+            <article class="episode-card" data-play-episode="0">
+              <img src="images03.jpg" alt="Episode 1" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta"><span class="episode-date-badge">20 August 2022</span></div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author"><i class="fa-solid fa-microphone"></i><span>By Lily Renoud</span></div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">Starting A Business Instead Of Going To College</h3>
+                </div>
+              </div>
+            </article>
+            <article class="episode-card" data-play-episode="1">
+              <img src="images04.jpg" alt="Episode 2" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta"><span class="episode-date-badge">20 August 2022</span></div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author"><i class="fa-solid fa-microphone"></i><span>By Jannet Van Allen</span></div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">Get Motivated By Working On Your Passion</h3>
+                </div>
+              </div>
+            </article>
+            <article class="episode-card" data-play-episode="2">
+              <img src="images05.jpg" alt="Episode 3" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta"><span class="episode-date-badge">20 August 2022</span></div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author"><i class="fa-solid fa-microphone"></i><span>By Morgan Renoud</span></div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">How To Find Out What You Actually Want In Life</h3>
+                </div>
+              </div>
+            </article>
+            <article class="episode-card" data-play-episode="3">
+              <img src="images06.jpg" alt="Episode 4" class="episode-card-bg">
+              <div class="episode-card-overlay"></div>
+              <div class="episode-top-meta"><span class="episode-date-badge">20 August 2022</span></div>
+              <div class="episode-bottom-meta">
+                <div class="episode-author"><i class="fa-solid fa-microphone"></i><span>By Thomas Lrich</span></div>
+                <div class="episode-title-row">
+                  <button class="episode-play-circle"><i class="fa-solid fa-play"></i></button>
+                  <h3 class="episode-title">I Struggle With Confidently Pricing My Services</h3>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: PODCAST EPISODES ARCHIVE PAGE
+         ====================================================================== -->
+    <section id="view-podcast" class="page-view" aria-label="Podcast Episodes Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">EPISODES</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">PODCAST EPISODES</h1>
+              <p class="page-banner-subtitle">Explore all conversations, interviews, and solo deep dives</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images01.jpg" alt="Podcast Episodes Banner">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="padding-bottom: 80px;">
+        <!-- Interactive Filter & Search Toolbar -->
+        <div class="filter-toolbar">
+          <div class="filter-tabs" id="podcastCategoryTabs">
+            <button class="filter-tab active" data-category="all">All Episodes</button>
+            <button class="filter-tab" data-category="business">Business</button>
+            <button class="filter-tab" data-category="mindset">Mindset</button>
+            <button class="filter-tab" data-category="creativity">Creativity</button>
+          </div>
+          <div class="search-box-inline">
+            <input type="text" id="podcastSearchInput" placeholder="Search episodes or hosts..." aria-label="Search episodes">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+        </div>
+
+        <div class="episodes-grid" id="podcastArchiveGrid">
+          <!-- Rendered dynamically by JS so filtering & searching work seamlessly -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: OUR HOSTS PAGE
+         ====================================================================== -->
+    <section id="view-hosts" class="page-view" aria-label="Our Hosts Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">HOSTS</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">OUR HOSTS</h1>
+              <p class="page-banner-subtitle">Meet the voices behind the Morgan Renoud Podcast Network</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images08.jpg" alt="Morgan Renoud Host">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hosts-section" style="padding-top: 25px; padding-bottom: 85px;">
+        <div class="container">
+          <div class="hosts-grid">
+            <div class="host-card" data-host-modal="0">
+              <div class="host-img-box"><img src="images08.jpg" alt="Morgan Renoud"></div>
+              <h3 class="host-name">Morgan Renoud</h3>
+              <p class="host-role">Founder &amp; Lead Host</p>
+            </div>
+            <div class="host-card" data-host-modal="1">
+              <div class="host-img-box"><img src="images09.jpg" alt="Jannet Van Allen"></div>
+              <h3 class="host-name">Jannet Van Allen</h3>
+              <p class="host-role">Co-Host &amp; Culture Producer</p>
+            </div>
+            <div class="host-card" data-host-modal="2">
+              <div class="host-img-box"><img src="images10.jpg" alt="Lily Renoud"></div>
+              <h3 class="host-name">Lily Renoud</h3>
+              <p class="host-role">Entrepreneurship Host</p>
+            </div>
+            <div class="host-card" data-host-modal="3">
+              <div class="host-img-box"><img src="images11.jpg" alt="Thomas Lrich"></div>
+              <h3 class="host-name">Thomas Lrich</h3>
+              <p class="host-role">Creative Strategy Host</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: LIVE STREAM PAGE
+         ====================================================================== -->
+    <section id="view-live" class="page-view" aria-label="Live Stream Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">LIVE</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">LIVE STREAM</h1>
+              <p class="page-banner-subtitle">Watch live studio broadcasts and interactive Q&amp;A sessions</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images02.jpg" alt="Live Stream Studio">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="padding-bottom: 80px;">
+        <div class="live-stream-card">
+          <div class="video-wrapper">
+            <span class="live-badge"><span class="live-dot"></span> ON AIR — STUDIO FEED</span>
+            <video id="liveStreamVideo" controls poster="images02.jpg" preload="metadata">
+              <source src="video.01.mp4" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+          <div class="live-info-bar">
+            <div>
+              <h2 style="font-family:var(--font-heading); font-size:20px; margin-bottom:6px;">Live Studio Broadcast: Creator Economy Roundtable</h2>
+              <p style="font-size:13px; color:var(--text-muted);">Switch camera angles or replay recent live broadcasts below.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-red-pill" data-switch-video="video.01.mp4">Camera 1 (Main)</button>
+              <button class="btn-red-pill" style="background:#262626; box-shadow:none;" data-switch-video="video.02.mp4">Camera 2 (Guest)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 6: BLOG PAGE
+         ====================================================================== -->
+    <section id="view-blog" class="page-view" aria-label="Blog Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">BLOG</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">OUR BLOG</h1>
+              <p class="page-banner-subtitle">Show notes, behind-the-scenes stories, and creator guides</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images01.jpg" alt="Blog Banner">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div class="blog-card-img">
+              <span class="blog-tag">Studio Gear</span>
+              <img src="images07.jpg" alt="Essential Podcast Microphones">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-meta">August 24, 2022 • By Morgan Renoud</div>
+              <h3>How We Built a Broadcast-Grade Podcast Studio From Scratch</h3>
+              <p>A complete breakdown of acoustic treatment, dynamic vs. condenser microphones, and signal chains used on our show.</p>
+              <button class="read-more-link" data-blog-modal="0">Read Article <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <div class="blog-card-img">
+              <span class="blog-tag">Business</span>
+              <img src="images03.jpg" alt="Bootstrapping a Creative Brand">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-meta">August 18, 2022 • By Lily Renoud</div>
+              <h3>Why Audience Trust Beats Viral Metrics Every Single Time</h3>
+              <p>Lessons learned from 65+ long-form episodes on building a loyal community that listens week after week.</p>
+              <button class="read-more-link" data-blog-modal="1">Read Article <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+
+          <article class="blog-card">
+            <div class="blog-card-img">
+              <span class="blog-tag">Interviewing</span>
+              <img src="images05.jpg" alt="Mastering Long-Form Interviews">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-meta">August 11, 2022 • By Jannet Van Allen</div>
+              <h3>The Art of Asking Better Questions During Two-Hour Conversations</h3>
+              <p>How to prepare research notes without sounding scripted, and when to let silence do the heavy lifting.</p>
+              <button class="read-more-link" data-blog-modal="2">Read Article <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 7: JOIN THE PODCAST PAGE
+         ====================================================================== -->
+    <section id="view-join" class="page-view" aria-label="Join The Podcast Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">JOIN US</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">JOIN THE PODCAST</h1>
+              <p class="page-banner-subtitle">Apply to be a guest or pitch a topic for upcoming episodes</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images02.jpg" alt="Join The Podcast">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-panel">
+            <span class="eyebrow-line">Guest Applications</span>
+            <h2 class="section-title" style="font-size:26px;">Share Your Story On Air</h2>
+            <p class="section-desc">
+              We feature founders, artists, thinkers, and everyday builders with authentic perspectives. Submit your pitch and our booking producers will review it within 5 business days.
+            </p>
+            <div class="contact-detail-item">
+              <div class="contact-icon-box"><i class="fa-solid fa-microphone-lines"></i></div>
+              <div>
+                <h4 style="font-size:14px; margin-bottom:2px;">In-Studio or Remote</h4>
+                <p style="font-size:12.5px; color:var(--text-muted);">Record with us in person or via high-bitrate remote studio link.</p>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-icon-box"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h4 style="font-size:14px; margin-bottom:2px;">Episode Format</h4>
+                <p style="font-size:12.5px; color:var(--text-muted);">60 to 90 minute unscripted conversation with full video production.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <form id="joinPodcastForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="joinName">Full Name *</label>
+                  <input type="text" id="joinName" class="form-control" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                  <label for="joinEmail">Email Address *</label>
+                  <input type="email" id="joinEmail" class="form-control" placeholder="you@example.com" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="joinRole">Your Role / Area of Expertise *</label>
+                <input type="text" id="joinRole" class="form-control" placeholder="e.g., Founder, Author, Creative Director" required>
+              </div>
+              <div class="form-group">
+                <label for="joinPitch">Episode Topic &amp; Story Pitch *</label>
+                <textarea id="joinPitch" rows="4" class="form-control" placeholder="Tell us what you would like to discuss on the show..." required></textarea>
+              </div>
+              <button type="submit" class="btn-red-pill" style="padding:12px 28px; font-size:12.5px;">Submit Guest Application</button>
+              <div class="form-feedback" id="joinFormMsg" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 8: FAQ PAGE
+         ====================================================================== -->
+    <section id="view-faq" class="page-view" aria-label="FAQ Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">FAQ</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">FREQUENTLY ASKED QUESTIONS</h1>
+              <p class="page-banner-subtitle">Everything you need to know about listening, sponsorships, and guest spots</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images01.jpg" alt="FAQ Banner">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="faq-list" id="faqAccordion">
+          <div class="faq-item open">
+            <button class="faq-question">
+              <span>Where can I listen to new episodes of the Morgan Renoud Podcast?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              New episodes are released every Tuesday and Friday across Apple Podcasts, Spotify, SoundCloud, YouTube, and directly here on our website.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How can I apply to be a guest on the show?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Click "Join The Podcast" in the top bar or navigation menu to submit your bio and episode topic pitch. Our editorial team reviews submissions weekly.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Do you offer brand sponsorships or advertising opportunities?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Yes. With over 21M subscribers across our network, we partner with select brands for host-read mid-roll sponsorships and full episode integrations. Reach out via the Contact Us page.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I submit questions for upcoming guest interviews?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Newsletter subscribers receive advance notice of upcoming guests 48 hours before recording and can reply directly with listener questions.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 9: CONTACT US PAGE
+         ====================================================================== -->
+    <section id="view-contact" class="page-view" aria-label="Contact Us Page">
+      <div class="page-banner-wrap">
+        <div class="container">
+          <div class="page-banner">
+            <div class="page-banner-bg-text">CONTACT</div>
+            <div class="page-banner-content">
+              <h1 class="page-banner-title">CONTACT US</h1>
+              <p class="page-banner-subtitle">Get in touch for sponsorships, press inquiries, and listener feedback</p>
+            </div>
+            <div class="page-banner-visual">
+              <img src="images01.jpg" alt="Contact Us Banner">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-panel">
+            <span class="eyebrow-line">Get In Touch</span>
+            <h2 class="section-title" style="font-size:26px;">Let's Start A Conversation</h2>
+            <p class="section-desc">
+              Have a question about an episode, a partnership proposal, or press inquiry? Send us a message using the form.
+            </p>
+            <div class="contact-detail-item">
+              <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h4 style="font-size:14px; margin-bottom:2px;">Email Inquiries</h4>
+                <p style="font-size:12.5px; color:var(--text-muted);">studio@morganrenoud-podcast.example</p>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h4 style="font-size:14px; margin-bottom:2px;">Broadcast Studio</h4>
+                <p style="font-size:12.5px; color:var(--text-muted);">Studio 4B, Media District, Los Angeles, CA</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <form id="contactUsForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contactName">Your Name *</label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Email Address *</label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">Subject *</label>
+                <input type="text" id="contactSubject" class="form-control" placeholder="Sponsorship, Press, Listener Question..." required>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" rows="4" class="form-control" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn-red-pill" style="padding:12px 28px; font-size:12.5px;">Send Message</button>
+              <div class="form-feedback" id="contactFormMsg" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SITE FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand -->
+        <div class="footer-col">
+          <a href="#about" class="brand-logo footer-variant" data-route="about">
+            <img src="logo.png" alt="Morgan Renoud Logo" onerror="this.style.display='none'">
+            <div class="brand-wordmark">
+              <span class="name-top">MORGAN</span>
+              <span class="name-bottom">RENOUD</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo.
+          </p>
+        </div>
+
+        <!-- Col 2: About -->
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul class="footer-links">
+            <li><a href="#about" data-route="about">About</a></li>
+            <li><a href="#podcast" data-route="podcast">Podcast</a></li>
+            <li><a href="#podcast" data-route="podcast">Episode</a></li>
+            <li><a href="#live" data-route="live">Live Stream</a></li>
+            <li><a href="#join" data-route="join">Join The Podcast</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Listen to -->
+        <div class="footer-col">
+          <h4>Listen to</h4>
+          <ul class="footer-links">
+            <li><a href="#platform-spotify" data-external-notice="Spotify — Morgan Renoud">Spotify</a></li>
+            <li><a href="#platform-apple" data-external-notice="Apple Podcasts — Morgan Renoud">Apple Podcast</a></li>
+            <li><a href="#platform-soundcloud" data-external-notice="SoundCloud — Morgan Renoud">Sound Cloud</a></li>
+            <li><a href="#platform-youtube" data-external-notice="YouTube — Morgan Renoud">Youtube</a></li>
+            <li><a href="#platform-google" data-external-notice="Google Podcasts — Morgan Renoud">Google Podcast</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Follow me -->
+        <div class="footer-col">
+          <h4>Follow me</h4>
+          <p class="footer-follow-text">
+            Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.
+          </p>
+          <div class="footer-social-circles">
+            <a href="#social-facebook" data-external-notice="Facebook (@MorganRenoud)" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#social-twitter" data-external-notice="Twitter (@MorganRenoud)" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#social-instagram" data-external-notice="Instagram (@MorganRenoud)" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#social-youtube" data-external-notice="YouTube (Morgan Renoud)" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#social-spotify" data-external-notice="Spotify (Morgan Renoud)" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; Morgan Renoud 2022 by Jegtheme. All Rights Reserved.</div>
+        <a href="https://palexdigital.pages.dev/" target="_blank" rel="noopener noreferrer" class="developer-credit">Developed By paléXdigital</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE STICKY PODCAST PLAYER
+       ======================================================================== -->
+  <div class="sticky-player" id="stickyPlayer" role="region" aria-label="Podcast Episode Player">
+    <div class="player-inner">
+      <div class="player-track-info">
+        <img src="images03.jpg" alt="Episode Cover" class="player-thumb" id="playerThumb">
+        <div>
+          <div class="player-title" id="playerTitle">Starting A Business Instead Of Going To College</div>
+          <div class="player-host" id="playerHost">By Lily Renoud</div>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button class="player-btn-main" id="playerPlayPauseBtn" aria-label="Play or Pause">
+          <i class="fa-solid fa-pause"></i>
+        </button>
+        <span class="player-time" id="playerCurrentTime">00:00</span>
+        <div class="progress-bar-wrap" id="playerProgressBar" title="Click to seek">
+          <div class="progress-bar-fill" id="playerProgressFill"></div>
+        </div>
+        <span class="player-time" id="playerDuration">42:18</span>
+      </div>
+
+      <button id="closePlayerBtn" style="color:var(--text-muted); font-size:16px;" aria-label="Close Player">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       REUSABLE MODAL (HOST BIO / BLOG READER / PLATFORM INFO)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalBodyContent"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: ROUTING, AUDIO SIMULATION, FILTERING & FORM VALIDATION
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. DATA REPOSITORY (EPISODES, HOSTS, BLOG POSTS)
+         ---------------------------------------------------------------------- */
+      const EPISODES = [
+        {
+          id: 0,
+          title: 'Starting A Business Instead Of Going To College',
+          host: 'By Lily Renoud',
+          date: '20 August 2022',
+          duration: '42:18',
+          category: 'business',
+          image: 'images03.jpg'
+        },
+        {
+          id: 1,
+          title: 'Get Motivated By Working On Your Passion',
+          host: 'By Jannet Van Allen',
+          date: '20 August 2022',
+          duration: '38:45',
+          category: 'mindset',
+          image: 'images04.jpg'
+        },
+        {
+          id: 2,
+          title: 'How To Find Out What You Actually Want In Life',
+          host: 'By Morgan Renoud',
+          date: '20 August 2022',
+          duration: '51:10',
+          category: 'mindset',
+          image: 'images05.jpg'
+        },
+        {
+          id: 3,
+          title: 'I Struggle With Confidently Pricing My Services',
+          host: 'By Thomas Lrich',
+          date: '20 August 2022',
+          duration: '36:52',
+          category: 'business',
+          image: 'images06.jpg'
+        },
+        {
+          id: 4,
+          title: 'Designing Audio Stories That Captivate Modern Listeners',
+          host: 'By Morgan Renoud',
+          date: '14 August 2022',
+          duration: '47:05',
+          category: 'creativity',
+          image: 'images07.jpg'
+        },
+        {
+          id: 5,
+          title: 'Overcoming Creative Burnout Without Losing Momentum',
+          host: 'By Lily Renoud',
+          date: '09 August 2022',
+          duration: '40:20',
+          category: 'creativity',
+          image: 'images10.jpg'
+        }
+      ];
+
+      const HOSTS = [
+        {
+          name: 'Morgan Renoud',
+          role: 'Founder & Lead Host',
+          image: 'images08.jpg',
+          bio: 'Morgan Renoud is a broadcaster, entrepreneur, and long-form interviewer with over a decade of experience leading candid conversations on business, creativity, and personal growth.',
+          episodesCount: '65+ Episodes'
+        },
+        {
+          name: 'Jannet Van Allen',
+          role: 'Co-Host & Culture Producer',
+          image: 'images09.jpg',
+          bio: 'Jannet Van Allen brings sharp cultural commentary and producer insight, exploring how independent creators build sustainable creative careers.',
+          episodesCount: '34 Episodes'
+        },
+        {
+          name: 'Lily Renoud',
+          role: 'Entrepreneurship Host',
+          image: 'images10.jpg',
+          bio: 'Lily Renoud interviews young founders, bootstrappers, and unconventional builders who traded traditional paths for real-world ventures.',
+          episodesCount: '28 Episodes'
+        },
+        {
+          name: 'Thomas Lrich',
+          role: 'Creative Strategy Host',
+          image: 'images11.jpg',
+          bio: 'Thomas Lrich focuses on pricing psychology, brand positioning, and helping independent consultants value their expertise with confidence.',
+          episodesCount: '22 Episodes'
+        }
+      ];
+
+      const BLOG_POSTS = [
+        {
+          title: 'How We Built a Broadcast-Grade Podcast Studio From Scratch',
+          meta: 'August 24, 2022 • By Morgan Renoud',
+          image: 'images07.jpg',
+          content: 'Great podcasting starts with clarity of sound and comfort of conversation. When designing our studio, we prioritized acoustic absorption panels, low-noise preamps, and dynamic broadcast microphones paired with pop filters so guests feel relaxed and natural from minute one.'
+        },
+        {
+          title: 'Why Audience Trust Beats Viral Metrics Every Single Time',
+          meta: 'August 18, 2022 • By Lily Renoud',
+          image: 'images03.jpg',
+          content: 'Short-lived spikes in views rarely translate into lasting impact. Across 65+ episodes, our most meaningful partnerships and listener breakthroughs have come from showing up consistently every week with honest, unedited depth.'
+        },
+        {
+          title: 'The Art of Asking Better Questions During Two-Hour Conversations',
+          meta: 'August 11, 2022 • By Jannet Van Allen',
+          image: 'images05.jpg',
+          content: 'Instead of reading from a rigid checklist of questions, treat your preparation notes as a map. Listen closely to the emotional turning points in your guest’s story and follow curiosity wherever it leads.'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. HASH ROUTER (MULTI-PAGE NAVIGATION WITH HISTORY SUPPORT)
+         ---------------------------------------------------------------------- */
+      const VALID_ROUTES = ['about', 'home', 'podcast', 'hosts', 'live', 'blog', 'join', 'faq', 'contact'];
+      const PAGE_SUBROUTES = ['hosts', 'live', 'faq', 'join'];
+
+      function navigateTo(route, updateHash = true) {
+        const cleanRoute = VALID_ROUTES.includes(route) ? route : 'about';
+
+        // Toggle active view
+        document.querySelectorAll('.page-view').forEach(section => {
+          section.classList.remove('active');
+        });
+        const targetSection = document.getElementById('view-' + cleanRoute);
+        if (targetSection) {
+          targetSection.classList.add('active');
+        }
+
+        // Update active nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+          link.classList.remove('active');
+          if (link.dataset.route === cleanRoute) {
+            link.classList.add('active');
+          }
+        });
+
+        // Highlight parent "Page" menu if on a dropdown sub-page
+        if (PAGE_SUBROUTES.includes(cleanRoute)) {
+          const parentToggle = document.getElementById('pagesDropdownToggle');
+          if (parentToggle) parentToggle.classList.add('active');
+        }
+
+        document.querySelectorAll('.dropdown-menu a').forEach(item => {
+          item.classList.toggle('active', item.dataset.route === cleanRoute);
+        });
+
+        // Close mobile menu
+        const navMenu = document.getElementById('mainNavMenu');
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        if (navMenu && navMenu.classList.contains('open')) {
+          navMenu.classList.remove('open');
+          if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (updateHash && window.location.hash !== '#' + cleanRoute) {
+          history.pushState({ route: cleanRoute }, '', '#' + cleanRoute);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Handle route clicks across header, buttons, and footer
+      document.addEventListener('click', function (e) {
+        const routeTrigger = e.target.closest('[data-route]');
+        if (routeTrigger) {
+          e.preventDefault();
+          navigateTo(routeTrigger.dataset.route, true);
+        }
+      });
+
+      // Handle browser back/forward and initial hash
+      window.addEventListener('hashchange', function () {
+        const hashRoute = window.location.hash.replace('#', '');
+        if (VALID_ROUTES.includes(hashRoute)) {
+          navigateTo(hashRoute, false);
+        }
+      });
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (VALID_ROUTES.includes(initialHash)) {
+        navigateTo(initialHash, false);
+      } else {
+        navigateTo('about', false);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. MOBILE MENU & DROPDOWN INTERACTION
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNavMenu = document.getElementById('mainNavMenu');
+      const pagesDropdownToggle = document.getElementById('pagesDropdownToggle');
+      const pagesDropdownItem = document.getElementById('pagesDropdownItem');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = mainNavMenu.classList.toggle('open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      if (pagesDropdownToggle) {
+        pagesDropdownToggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          pagesDropdownItem.classList.toggle('open');
+          const expanded = pagesDropdownItem.classList.contains('open');
+          pagesDropdownToggle.setAttribute('aria-expanded', String(expanded));
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. PODCAST ARCHIVE FILTERING & SEARCH
+         ---------------------------------------------------------------------- */
+      const podcastArchiveGrid = document.getElementById('podcastArchiveGrid');
+      const podcastSearchInput = document.getElementById('podcastSearchInput');
+      let currentCategory = 'all';
+
+      function renderPodcastArchive() {
+        if (!podcastArchiveGrid) return;
+        const query = (podcastSearchInput ? podcastSearchInput.value : '').trim().toLowerCase();
+
+        const filtered = EPISODES.filter(ep => {
+          const matchesCat = currentCategory === 'all' || ep.category === currentCategory;
+          const matchesText = ep.title.toLowerCase().includes(query) || ep.host.toLowerCase().includes(query);
+          return matchesCat && matchesText;
+        });
+
+        if (filtered.length === 0) {
+          podcastArchiveGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:40px 0;">No episodes matched your filter criteria.</p>';
+          return;
+        }
+
+        podcastArchiveGrid.innerHTML = filtered.map(ep => `
+          <article class="episode-card" data-play-episode="${ep.id}">
+            <img src="${ep.image}" alt="${ep.title}" class="episode-card-bg">
+            <div class="episode-card-overlay"></div>
+            <div class="episode-top-meta">
+              <span class="episode-date-badge">${ep.date}</span>
+            </div>
+            <div class="episode-bottom-meta">
+              <div class="episode-author">
+                <i class="fa-solid fa-microphone"></i>
+                <span>${ep.host}</span>
+              </div>
+              <div class="episode-title-row">
+                <button class="episode-play-circle" aria-label="Play ${ep.title}"><i class="fa-solid fa-play"></i></button>
+                <h3 class="episode-title">${ep.title}</h3>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderPodcastArchive();
+
+      document.querySelectorAll('#podcastCategoryTabs .filter-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('#podcastCategoryTabs .filter-tab').forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          currentCategory = this.dataset.category;
+          renderPodcastArchive();
+        });
+      });
+
+      if (podcastSearchInput) {
+        podcastSearchInput.addEventListener('input', renderPodcastArchive);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. INTERACTIVE EPISODE AUDIO PLAYER
+         ---------------------------------------------------------------------- */
+      const stickyPlayer = document.getElementById('stickyPlayer');
+      const playerThumb = document.getElementById('playerThumb');
+      const playerTitle = document.getElementById('playerTitle');
+      const playerHost = document.getElementById('playerHost');
+      const playerDuration = document.getElementById('playerDuration');
+      const playerCurrentTime = document.getElementById('playerCurrentTime');
+      const playerProgressFill = document.getElementById('playerProgressFill');
+      const playerProgressBar = document.getElementById('playerProgressBar');
+      const playerPlayPauseBtn = document.getElementById('playerPlayPauseBtn');
+      const closePlayerBtn = document.getElementById('closePlayerBtn');
+
+      let isPlaying = false;
+      let progressSeconds = 0;
+      let totalSeconds = 2538;
+      let playerTimer = null;
+
+      function formatTime(secs) {
+        const m = Math.floor(secs / 60);
+        const s = Math.floor(secs % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function startPlaybackTimer() {
+        clearInterval(playerTimer);
+        playerTimer = setInterval(() => {
+          if (!isPlaying) return;
+          progressSeconds += 1;
+          if (progressSeconds >= totalSeconds) {
+            progressSeconds = 0;
+          }
+          playerCurrentTime.textContent = formatTime(progressSeconds);
+          playerProgressFill.style.width = ((progressSeconds / totalSeconds) * 100) + '%';
+        }, 1000);
+      }
+
+      function playEpisode(index) {
+        const ep = EPISODES[index] || EPISODES[0];
+        playerThumb.src = ep.image;
+        playerTitle.textContent = ep.title;
+        playerHost.textContent = ep.host;
+        playerDuration.textContent = ep.duration;
+        const parts = ep.duration.split(':');
+        totalSeconds = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        progressSeconds = 0;
+        playerCurrentTime.textContent = '00:00';
+        playerProgressFill.style.width = '0%';
+        isPlaying = true;
+        playerPlayPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        stickyPlayer.classList.add('active');
+        startPlaybackTimer();
+      }
+
+      document.addEventListener('click', function (e) {
+        const epTrigger = e.target.closest('[data-play-episode]');
+        if (epTrigger) {
+          const idx = parseInt(epTrigger.dataset.playEpisode, 10);
+          playEpisode(idx);
+        }
+      });
+
+      if (playerPlayPauseBtn) {
+        playerPlayPauseBtn.addEventListener('click', function () {
+          isPlaying = !isPlaying;
+          this.innerHTML = isPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+        });
+      }
+
+      if (playerProgressBar) {
+        playerProgressBar.addEventListener('click', function (e) {
+          const rect = this.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          progressSeconds = Math.floor(ratio * totalSeconds);
+          playerCurrentTime.textContent = formatTime(progressSeconds);
+          playerProgressFill.style.width = (ratio * 100) + '%';
+        });
+      }
+
+      if (closePlayerBtn) {
+        closePlayerBtn.addEventListener('click', function () {
+          isPlaying = false;
+          clearInterval(playerTimer);
+          stickyPlayer.classList.remove('active');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. LIVE VIDEO CAMERA SWITCHER
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('[data-switch-video]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const videoEl = document.getElementById('liveStreamVideo');
+          if (!videoEl) return;
+          const newSrc = this.dataset.switchVideo;
+          videoEl.src = newSrc;
+          videoEl.play().catch(() => {});
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. MODAL SYSTEM (HOSTS, BLOG ARTICLES, EXTERNAL PLATFORM NOTICE)
+         ---------------------------------------------------------------------- */
+      const appModal = document.getElementById('appModal');
+      const modalBodyContent = document.getElementById('modalBodyContent');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function openModal(html) {
+        modalBodyContent.innerHTML = html;
+        appModal.classList.add('open');
+      }
+
+      function closeModal() {
+        appModal.classList.remove('open');
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (appModal) {
+        appModal.addEventListener('click', function (e) {
+          if (e.target === appModal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && appModal.classList.contains('open')) closeModal();
+      });
+
+      // Host Profile Modals
+      document.querySelectorAll('[data-host-modal]').forEach(card => {
+        card.addEventListener('click', function () {
+          const host = HOSTS[parseInt(this.dataset.hostModal, 10)];
+          if (!host) return;
+          openModal(`
+            <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-bottom:18px;">
+              <img src="${host.image}" alt="${host.name}" style="width:96px; height:96px; border-radius:12px; object-fit:cover; filter:grayscale(100%);">
+              <div>
+                <span style="color:var(--accent-red); font-size:11px; font-weight:700; text-transform:uppercase;">${host.role}</span>
+                <h3 id="modalTitle" style="font-family:var(--font-heading); font-size:22px; margin:4px 0;">${host.name}</h3>
+                <span style="font-size:12px; color:var(--text-muted);">${host.episodesCount}</span>
+              </div>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-light); line-height:1.75; margin-bottom:22px;">${host.bio}</p>
+            <button class="btn-red-pill" onclick="document.getElementById('appModal').classList.remove('open'); window.location.hash='podcast';">
+              Listen to ${host.name.split(' ')[0]}'s Episodes
+            </button>
+          `);
+        });
+      });
+
+      // Blog Reader Modals
+      document.querySelectorAll('[data-blog-modal]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const post = BLOG_POSTS[parseInt(this.dataset.blogModal, 10)];
+          if (!post) return;
+          openModal(`
+            <img src="${post.image}" alt="${post.title}" style="width:100%; height:220px; object-fit:cover; border-radius:10px; margin-bottom:18px; filter:grayscale(70%);">
+            <div style="font-size:11.5px; color:var(--accent-red); margin-bottom:6px;">${post.meta}</div>
+            <h3 id="modalTitle" style="font-family:var(--font-heading); font-size:21px; line-height:1.35; margin-bottom:14px;">${post.title}</h3>
+            <p style="font-size:13.5px; color:var(--text-light); line-height:1.8;">${post.content}</p>
+          `);
+        });
+      });
+
+      // External Platform / Social Links Handler (Transparent destination notice)
+      document.querySelectorAll('[data-external-notice]').forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const label = this.dataset.externalNotice;
+          openModal(`
+            <span style="color:var(--accent-red); font-size:11px; font-weight:700; text-transform:uppercase;">External Channel Directory</span>
+            <h3 id="modalTitle" style="font-family:var(--font-heading); font-size:20px; margin:8px 0 12px;">${label}</h3>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.7; margin-bottom:20px;">
+              External platform URLs were not specified in the static reference. Connect your official <strong>${label}</strong> profile URL here when deploying, or stream episodes directly on this site now.
+            </p>
+            <button class="btn-red-pill" onclick="document.getElementById('appModal').classList.remove('open'); window.location.hash='podcast';">
+              Stream Episodes Here
+            </button>
+          `);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. FAQ ACCORDION
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('#faqAccordion .faq-question').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const item = this.parentElement;
+          item.classList.toggle('open');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. FORM VALIDATION (NEWSLETTER, JOIN PODCAST, CONTACT US)
+         ---------------------------------------------------------------------- */
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      // Newsletter Form
+      const newsletterForm = document.getElementById('aboutNewsletterForm');
+      const newsletterMsg = document.getElementById('aboutNewsletterMsg');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = this.querySelector('input[type="email"]');
+          const val = input.value.trim();
+          if (!val || !isValidEmail(val)) {
+            newsletterMsg.textContent = 'Please enter a valid email address.';
+            newsletterMsg.className = 'form-feedback error';
+            input.focus();
+            return;
+          }
+          newsletterMsg.textContent = 'Thank you for subscribing! Check your inbox for early episode access.';
+          newsletterMsg.className = 'form-feedback success';
+          input.value = '';
+        });
+      }
+
+      // Join Podcast Form
+      const joinForm = document.getElementById('joinPodcastForm');
+      const joinMsg = document.getElementById('joinFormMsg');
+      if (joinForm) {
+        joinForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('joinName').value.trim();
+          const email = document.getElementById('joinEmail').value.trim();
+          const role = document.getElementById('joinRole').value.trim();
+          const pitch = document.getElementById('joinPitch').value.trim();
+
+          if (!name || !role || !pitch || !isValidEmail(email)) {
+            joinMsg.textContent = 'Please complete all required fields with a valid email address.';
+            joinMsg.className = 'form-feedback error';
+            return;
+          }
+          joinMsg.textContent = 'Application received! Note: Connect a form backend endpoint (e.g., Formspree) for live server delivery.';
+          joinMsg.className = 'form-feedback success';
+          joinForm.reset();
+        });
+      }
+
+      // Contact Us Form
+      const contactForm = document.getElementById('contactUsForm');
+      const contactMsg = document.getElementById('contactFormMsg');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('contactName').value.trim();
+          const email = document.getElementById('contactEmail').value.trim();
+          const subject = document.getElementById('contactSubject').value.trim();
+          const message = document.getElementById('contactMessage').value.trim();
+
+          if (!name || !subject || !message || !isValidEmail(email)) {
+            contactMsg.textContent = 'Please fill in all required fields and provide a valid email address.';
+            contactMsg.className = 'form-feedback error';
+            return;
+          }
+          contactMsg.textContent = 'Message validated and queued! Connect a form handler backend for live email dispatch.';
+          contactMsg.className = 'form-feedback success';
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
