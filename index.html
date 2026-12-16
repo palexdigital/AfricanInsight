@@ -1722,6 +1722,149 @@
         gap: 10px;
       }
     }
+
+    /* ==========================================================================
+       15. YOUTUBE VIDEO GALLERY
+       ========================================================================== */
+    .yt-gallery-section {
+      padding: 40px 0 85px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .yt-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .yt-gallery-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .yt-gallery-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(227, 28, 37, 0.5);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .yt-gallery-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .yt-gallery-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #111111;
+      overflow: hidden;
+    }
+
+    .yt-gallery-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .yt-gallery-card:hover .yt-gallery-thumb {
+      transform: scale(1.05);
+    }
+
+    .yt-gallery-play-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      color: var(--text-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      transition: var(--transition);
+    }
+
+    .yt-gallery-card:hover .yt-gallery-play-badge {
+      transform: scale(1.1);
+      background-color: #ff2630;
+    }
+
+    .yt-gallery-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .yt-gallery-date {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .yt-gallery-title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-white);
+      transition: color 0.25s ease;
+    }
+
+    .yt-gallery-card:hover .yt-gallery-title {
+      color: var(--accent-red);
+    }
+
+    .yt-gallery-state {
+      grid-column: 1 / -1;
+      background-color: #191919;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 42px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .yt-gallery-spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-top-color: var(--accent-red);
+      border-radius: 50%;
+      animation: ytGallerySpin 0.8s linear infinite;
+    }
+
+    @keyframes ytGallerySpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 992px) {
+      .yt-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .yt-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1734,9 +1877,9 @@
       <div class="top-follow">
         <span>Follow us:</span>
         <div class="top-socials">
-          <a href="#social-youtube" data-external-notice="YouTube (www.youtube.com/@AfricanInsightPodcast)" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="#social-instagram" data-external-notice="Instagram (instagram.com/african.insight.podcast)" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#social-tiktok" data-external-notice="TikTok (tiktok.com/@african.insight.podcast?lang=en-GB)" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://youtube.com/@AfricanInsightPodcast" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.instagram.com/african.insight.podcast/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@african.insight.podcast?lang=en-GB" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
         </div>
       </div>
       <a href="#join" class="btn-red-pill" data-route="join">Join The Podcast</a>
@@ -1829,9 +1972,9 @@
                 African Insight Podcast is a self-improvement and insight-driven podcast dedicated to personal growth, meaningful conversations, social awareness, and a growth-oriented mindset—bringing together three hosts with distinct life experiences and perspectives.
               </p>
               <div class="about-socials">
-                <a href="#social-youtube" data-external-notice="YouTube (www.youtube.com/@AfricanInsightPodcast)" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="#social-instagram" data-external-notice="Instagram (instagram.com/african.insight.podcast)" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#social-tiktok" data-external-notice="TikTok (tiktok.com/@african.insight.podcast?lang=en-GB)" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://youtube.com/@AfricanInsightPodcast" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.instagram.com/african.insight.podcast/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@african.insight.podcast?lang=en-GB" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
               </div>
             </div>
             <div class="about-image-col">
@@ -1967,15 +2110,15 @@
                 Watch full podcast episodes, community highlights, and short-form clips across our digital platforms. One World. Infinite Growth.
               </p>
               <div class="platform-badges">
-                <a href="#platform-youtube" class="platform-badge" data-external-notice="YouTube — www.youtube.com/@AfricanInsightPodcast">
+                <a href="https://youtube.com/@AfricanInsightPodcast" target="_blank" rel="noopener noreferrer" class="platform-badge">
                   <span class="icon-apple"><i class="fa-brands fa-youtube"></i></span>
                   <span>YouTube</span>
                 </a>
-                <a href="#platform-instagram" class="platform-badge" data-external-notice="Instagram — instagram.com/african.insight.podcast">
+                <a href="https://www.instagram.com/african.insight.podcast/" target="_blank" rel="noopener noreferrer" class="platform-badge">
                   <span class="icon-spotify"><i class="fa-brands fa-instagram"></i></span>
                   <span>Instagram</span>
                 </a>
-                <a href="#platform-tiktok" class="platform-badge" data-external-notice="TikTok — tiktok.com/@african.insight.podcast?lang=en-GB">
+                <a href="https://www.tiktok.com/@african.insight.podcast?lang=en-GB" target="_blank" rel="noopener noreferrer" class="platform-badge">
                   <span class="icon-soundcloud"><i class="fa-brands fa-tiktok"></i></span>
                   <span>TikTok</span>
                 </a>
@@ -2032,23 +2175,28 @@
         </div>
       </div>
 
-      <!-- Newsletter Signup Card -->
-      <div class="newsletter-section">
+      <!-- YouTube Video Gallery Section -->
+      <div class="yt-gallery-section" id="youtubeGallerySection">
         <div class="container">
-          <div class="newsletter-card">
-            <img src="images12.jpg" alt="Studio Microphone" class="newsletter-bg-img">
-            <div class="newsletter-content">
-              <h3>Sign up for our newsletter!</h3>
-              <p>Get notified about new episodes, discussions, and opportunities to grow with African Insight Podcast.</p>
-              <form class="newsletter-form" id="aboutNewsletterForm" novalidate>
-                <input type="email" class="newsletter-input" placeholder="Email" aria-label="Email address" required>
-                <button type="submit" class="newsletter-btn">Send</button>
-              </form>
-              <div class="form-feedback" id="aboutNewsletterMsg" role="status"></div>
+          <div class="episodes-header">
+            <div>
+              <span class="eyebrow-line">YouTube Channel</span>
+              <h2 class="section-title" style="margin-bottom: 0;">Latest YouTube Videos</h2>
+            </div>
+            <a href="https://www.youtube.com/@AfricanInsightPodcast" target="_blank" rel="noopener noreferrer" class="btn-red-pill">
+              <i class="fa-brands fa-youtube"></i> Watch on YouTube
+            </a>
+          </div>
+
+          <div class="yt-gallery-grid" id="youtubeVideoGallery" aria-live="polite">
+            <div class="yt-gallery-state">
+              <div class="yt-gallery-spinner" aria-hidden="true"></div>
+              <span>Loading latest YouTube videos...</span>
             </div>
           </div>
         </div>
       </div>
+
     </section>
 
     <!-- ======================================================================
@@ -2608,9 +2756,9 @@
         <div class="footer-col">
           <h4>Listen to</h4>
           <ul class="footer-links">
-            <li><a href="#platform-youtube" data-external-notice="YouTube — www.youtube.com/@AfricanInsightPodcast">YouTube</a></li>
-            <li><a href="#platform-instagram" data-external-notice="Instagram — instagram.com/african.insight.podcast">Instagram</a></li>
-            <li><a href="#platform-tiktok" data-external-notice="TikTok — tiktok.com/@african.insight.podcast?lang=en-GB">TikTok</a></li>
+            <li><a href="https://youtube.com/@AfricanInsightPodcast" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://www.instagram.com/african.insight.podcast/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@african.insight.podcast?lang=en-GB" target="_blank" rel="noopener noreferrer">TikTok</a></li>
           </ul>
         </div>
 
@@ -2621,9 +2769,9 @@
             Three Hosts. Three Perspectives. One Conversation.
           </p>
           <div class="footer-social-circles">
-            <a href="#social-youtube" data-external-notice="YouTube (www.youtube.com/@AfricanInsightPodcast)" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="#social-instagram" data-external-notice="Instagram (instagram.com/african.insight.podcast)" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#social-tiktok" data-external-notice="TikTok (tiktok.com/@african.insight.podcast?lang=en-GB)" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://youtube.com/@AfricanInsightPodcast" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/african.insight.podcast/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@african.insight.podcast?lang=en-GB" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
           </div>
         </div>
       </div>
@@ -3194,27 +3342,256 @@
         });
       }
 
-      // Contact Us Form
+      // Contact Us Form — Validated WhatsApp Submission
       const contactForm = document.getElementById('contactUsForm');
       const contactMsg = document.getElementById('contactFormMsg');
       if (contactForm) {
         contactForm.addEventListener('submit', function (e) {
           e.preventDefault();
-          const name = document.getElementById('contactName').value.trim();
-          const email = document.getElementById('contactEmail').value.trim();
-          const subject = document.getElementById('contactSubject').value.trim();
-          const message = document.getElementById('contactMessage').value.trim();
+          const nameInput = document.getElementById('contactName');
+          const emailInput = document.getElementById('contactEmail');
+          const subjectInput = document.getElementById('contactSubject');
+          const messageInput = document.getElementById('contactMessage');
 
-          if (!name || !subject || !message || !isValidEmail(email)) {
-            contactMsg.textContent = 'Please fill in all required fields and provide a valid email address.';
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const subject = subjectInput.value.trim();
+          const message = messageInput.value.trim();
+
+          if (!name) {
+            contactMsg.textContent = 'Please complete all required fields before sending your message.';
             contactMsg.className = 'form-feedback error';
+            nameInput.focus();
             return;
           }
-          contactMsg.textContent = 'Message validated and queued! Connect a form handler backend for live dispatch.';
+
+          if (!email || !isValidEmail(email)) {
+            contactMsg.textContent = 'Please complete all required fields and provide a valid email address.';
+            contactMsg.className = 'form-feedback error';
+            emailInput.focus();
+            return;
+          }
+
+          if (!subject) {
+            contactMsg.textContent = 'Please complete all required fields before sending your message.';
+            contactMsg.className = 'form-feedback error';
+            subjectInput.focus();
+            return;
+          }
+
+          if (!message) {
+            contactMsg.textContent = 'Please complete all required fields before sending your message.';
+            contactMsg.className = 'form-feedback error';
+            messageInput.focus();
+            return;
+          }
+
+          const formattedMessage =
+            'New Contact Form Message - African Insight Podcast\n\n' +
+            'Name: ' + name + '\n' +
+            'Email: ' + email + '\n' +
+            'Subject: ' + subject + '\n' +
+            'Message:\n' + message;
+
+          const whatsappUrl = 'https://wa.me/27721409198?text=' + encodeURIComponent(formattedMessage);
+
+          contactMsg.textContent = 'Opening WhatsApp to send your message...';
           contactMsg.className = 'form-feedback success';
+
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
           contactForm.reset();
         });
       }
+    })();
+  </script>
+
+  <!-- ========================================================================
+       YOUTUBE VIDEO GALLERY LOADER
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const galleryEl = document.getElementById('youtubeVideoGallery');
+      if (!galleryEl) return;
+
+      const CHANNEL_URL = 'https://www.youtube.com/@AfricanInsightPodcast';
+      const DATA_URL = 'youtube-videos.json';
+
+      const FALLBACK_THUMBNAIL =
+        'data:image/svg+xml;charset=UTF-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">' +
+            '<rect width="1280" height="720" fill="#181818"/>' +
+            '<circle cx="640" cy="330" r="64" fill="#e31c25"/>' +
+            '<polygon points="620,298 620,362 676,330" fill="#ffffff"/>' +
+            '<text x="640" y="455" fill="#e5e5e5" font-family="Montserrat,Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle">African Insight Podcast</text>' +
+          '</svg>'
+        );
+
+      function toSafeHttpUrl(rawUrl) {
+        if (typeof rawUrl !== 'string' || !rawUrl.trim()) return null;
+        try {
+          const parsed = new URL(rawUrl.trim());
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (err) {
+          return null;
+        }
+        return null;
+      }
+
+      function formatPublishedDate(isoString) {
+        if (!isoString) return '';
+        const date = new Date(isoString);
+        if (Number.isNaN(date.getTime())) return '';
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+      }
+
+      function renderStateMessage(message, includeChannelButton) {
+        galleryEl.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'yt-gallery-state';
+
+        const text = document.createElement('p');
+        text.textContent = message;
+        box.appendChild(text);
+
+        if (includeChannelButton) {
+          const btn = document.createElement('a');
+          btn.href = CHANNEL_URL;
+          btn.target = '_blank';
+          btn.rel = 'noopener noreferrer';
+          btn.className = 'btn-red-pill';
+          btn.textContent = 'Visit YouTube Channel';
+          box.appendChild(btn);
+        }
+
+        galleryEl.appendChild(box);
+      }
+
+      function renderVideos(videos) {
+        const seenKeys = new Set();
+        const uniqueVideos = [];
+
+        videos.forEach(function (video) {
+          if (!video || typeof video !== 'object') return;
+          const safeUrl = toSafeHttpUrl(video.url);
+          const title = typeof video.title === 'string' ? video.title.trim() : '';
+          if (!safeUrl || !title) return;
+
+          const dedupeKey = (typeof video.id === 'string' && video.id.trim()) ? video.id.trim() : safeUrl;
+          if (seenKeys.has(dedupeKey)) return;
+          seenKeys.add(dedupeKey);
+
+          uniqueVideos.push({
+            id: dedupeKey,
+            title: title,
+            url: safeUrl,
+            thumbnail: toSafeHttpUrl(video.thumbnail) || FALLBACK_THUMBNAIL,
+            published: typeof video.published === 'string' ? video.published : ''
+          });
+        });
+
+        uniqueVideos.sort(function (a, b) {
+          const timeA = a.published ? Date.parse(a.published) : 0;
+          const timeB = b.published ? Date.parse(b.published) : 0;
+          return (Number.isNaN(timeB) ? 0 : timeB) - (Number.isNaN(timeA) ? 0 : timeA);
+        });
+
+        if (uniqueVideos.length === 0) {
+          renderStateMessage('No YouTube videos are available right now. Check back soon for new episodes.', true);
+          return;
+        }
+
+        galleryEl.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        uniqueVideos.forEach(function (video) {
+          const card = document.createElement('article');
+          card.className = 'yt-gallery-card';
+
+          const link = document.createElement('a');
+          link.className = 'yt-gallery-link';
+          link.href = video.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.setAttribute('aria-label', video.title + ' (opens in a new tab)');
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'yt-gallery-thumb-wrap';
+
+          const img = document.createElement('img');
+          img.className = 'yt-gallery-thumb';
+          img.src = video.thumbnail;
+          img.alt = video.title;
+          img.loading = 'lazy';
+          img.addEventListener('error', function () {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = FALLBACK_THUMBNAIL;
+          });
+
+          const playBadge = document.createElement('span');
+          playBadge.className = 'yt-gallery-play-badge';
+          playBadge.setAttribute('aria-hidden', 'true');
+          const playIcon = document.createElement('i');
+          playIcon.className = 'fa-solid fa-play';
+          playBadge.appendChild(playIcon);
+
+          thumbWrap.appendChild(img);
+          thumbWrap.appendChild(playBadge);
+
+          const body = document.createElement('div');
+          body.className = 'yt-gallery-body';
+
+          const formattedDate = formatPublishedDate(video.published);
+          if (formattedDate) {
+            const dateEl = document.createElement('span');
+            dateEl.className = 'yt-gallery-date';
+            dateEl.textContent = formattedDate;
+            body.appendChild(dateEl);
+          }
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'yt-gallery-title';
+          titleEl.textContent = video.title;
+          body.appendChild(titleEl);
+
+          link.appendChild(thumbWrap);
+          link.appendChild(body);
+          card.appendChild(link);
+          fragment.appendChild(card);
+        });
+
+        galleryEl.appendChild(fragment);
+      }
+
+      fetch(DATA_URL, { cache: 'no-cache' })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          const videos = Array.isArray(data) ? data : (data && Array.isArray(data.videos) ? data.videos : null);
+          if (!videos) {
+            throw new Error('Invalid video data format');
+          }
+          renderVideos(videos);
+        })
+        .catch(function () {
+          renderStateMessage(
+            'Unable to load the YouTube video gallery right now. Please visit our YouTube channel directly.',
+            true
+          );
+        });
     })();
   </script>
 </body>
