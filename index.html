@@ -1727,8 +1727,7 @@
        15. YOUTUBE VIDEO GALLERY
        ========================================================================== */
     .yt-gallery-section {
-      padding: 40px 0 85px;
-      border-top: 1px solid var(--border-subtle);
+      padding: 20px 0 85px;
     }
 
     .yt-gallery-grid {
@@ -2197,26 +2196,6 @@
               <img src="images01.jpg" alt="Podcast Episodes Banner">
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="container" style="padding-bottom: 80px;">
-        <!-- Interactive Filter & Search Toolbar -->
-        <div class="filter-toolbar">
-          <div class="filter-tabs" id="podcastCategoryTabs">
-            <button class="filter-tab active" data-category="all">All Topics</button>
-            <button class="filter-tab" data-category="business">Leadership &amp; Growth</button>
-            <button class="filter-tab" data-category="mindset">Mindset &amp; Youth</button>
-            <button class="filter-tab" data-category="creativity">African &amp; Global</button>
-          </div>
-          <div class="search-box-inline">
-            <input type="text" id="podcastSearchInput" placeholder="Search programming topics..." aria-label="Search episodes">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-        </div>
-
-        <div class="episodes-grid" id="podcastArchiveGrid">
-          <!-- Rendered dynamically by JS so filtering & searching work seamlessly -->
         </div>
       </div>
 
@@ -2878,64 +2857,6 @@
           const expanded = pagesDropdownItem.classList.contains('open');
           pagesDropdownToggle.setAttribute('aria-expanded', String(expanded));
         });
-      }
-
-      /* ----------------------------------------------------------------------
-         4. PODCAST ARCHIVE FILTERING & SEARCH
-         ---------------------------------------------------------------------- */
-      const podcastArchiveGrid = document.getElementById('podcastArchiveGrid');
-      const podcastSearchInput = document.getElementById('podcastSearchInput');
-      let currentCategory = 'all';
-
-      function renderPodcastArchive() {
-        if (!podcastArchiveGrid) return;
-        const query = (podcastSearchInput ? podcastSearchInput.value : '').trim().toLowerCase();
-
-        const filtered = EPISODES.filter(ep => {
-          const matchesCat = currentCategory === 'all' || ep.category === currentCategory;
-          const matchesText = ep.title.toLowerCase().includes(query) || ep.host.toLowerCase().includes(query);
-          return matchesCat && matchesText;
-        });
-
-        if (filtered.length === 0) {
-          podcastArchiveGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:40px 0;">No episodes matched your filter criteria.</p>';
-          return;
-        }
-
-        podcastArchiveGrid.innerHTML = filtered.map(ep => `
-          <article class="episode-card" data-play-episode="${ep.id}">
-            <img src="${ep.image}" alt="${ep.title}" class="episode-card-bg">
-            <div class="episode-card-overlay"></div>
-            <div class="episode-top-meta">
-              <span class="episode-date-badge">${ep.date}</span>
-            </div>
-            <div class="episode-bottom-meta">
-              <div class="episode-author">
-                <i class="fa-solid fa-microphone"></i>
-                <span>${ep.host}</span>
-              </div>
-              <div class="episode-title-row">
-                <button class="episode-play-circle" aria-label="Play ${ep.title}"><i class="fa-solid fa-play"></i></button>
-                <h3 class="episode-title">${ep.title}</h3>
-              </div>
-            </div>
-          </article>
-        `).join('');
-      }
-
-      renderPodcastArchive();
-
-      document.querySelectorAll('#podcastCategoryTabs .filter-tab').forEach(tab => {
-        tab.addEventListener('click', function () {
-          document.querySelectorAll('#podcastCategoryTabs .filter-tab').forEach(t => t.classList.remove('active'));
-          this.classList.add('active');
-          currentCategory = this.dataset.category;
-          renderPodcastArchive();
-        });
-      });
-
-      if (podcastSearchInput) {
-        podcastSearchInput.addEventListener('input', renderPodcastArchive);
       }
 
       /* ----------------------------------------------------------------------
