@@ -1622,13 +1622,52 @@
     }
 
     @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .top-bar-inner {
+        gap: 10px;
+      }
+
+      .top-follow {
+        gap: 10px;
+      }
+
+      .top-bar .btn-red-pill {
+        padding: 6px 14px;
+        white-space: nowrap;
+      }
+
+      .header-inner {
+        position: relative;
+      }
+
+      .brand-logo img {
+        height: 32px;
+      }
+
+      .brand-wordmark .name-top {
+        font-size: 18px;
+      }
+
+      .brand-wordmark .name-bottom {
+        font-size: 8px;
+        letter-spacing: 5px;
+      }
+
       .mobile-toggle {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        min-width: 40px;
+        min-height: 40px;
       }
 
       .nav-menu {
-        position: fixed;
-        top: 108px;
+        position: absolute;
+        top: 100%;
         left: 0;
         right: 0;
         background-color: #161616;
@@ -1639,10 +1678,21 @@
         gap: 16px;
         display: none;
         z-index: 999;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
       }
 
       .nav-menu.open {
         display: flex;
+      }
+
+      .nav-item {
+        width: 100%;
+      }
+
+      .nav-link {
+        width: 100%;
+        justify-content: space-between;
       }
 
       .dropdown-menu {
@@ -1671,6 +1721,21 @@
 
       .page-banner-content {
         margin-bottom: 24px;
+        max-width: 100%;
+      }
+
+      .page-banner-title {
+        font-size: 28px;
+        overflow-wrap: break-word;
+      }
+
+      .page-banner-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .page-banner-content > div {
+        justify-content: center;
       }
 
       .page-banner-visual {
@@ -1685,6 +1750,20 @@
         font-size: 62px;
         right: 50%;
         transform: translateX(50%);
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+
+      .episodes-header {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .search-box-inline {
+        min-width: 0;
+        width: 100%;
       }
 
       .stats-box {
@@ -1703,6 +1782,15 @@
         grid-template-columns: 1fr;
       }
 
+      .contact-info-panel,
+      .form-panel {
+        padding: 24px;
+      }
+
+      .contact-detail-item p {
+        overflow-wrap: anywhere;
+      }
+
       .newsletter-card {
         padding: 34px 24px;
       }
@@ -1716,10 +1804,22 @@
         grid-template-columns: 1fr;
       }
 
+      .sticky-player {
+        padding: 12px 16px;
+      }
+
       .player-inner {
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
+      }
+
+      .player-track-info {
+        min-width: 0;
+      }
+
+      .player-controls {
+        max-width: 100%;
       }
     }
 
